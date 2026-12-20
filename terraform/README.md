@@ -14,7 +14,7 @@ I ran azure login and az login but the two command failed the I checked by using
 
 I have to open my powershell and run the command below:
 
-`winget install -e --id Microsoft.AzureCLI`
+`Winget install -e --id Microsoft.AzureCLI`
 
 ![The Image shows the azure cli installation](image/azurecli-installation.png)
 
@@ -82,9 +82,9 @@ another error is from the `azurerm_storage_container` at this point I have to re
 
 terraform plan output, [All errors rectified].
 
-![image show terrafor plan](image/terraform-plan1.png)
+![image show terraform plan](image/terraform-plan1.png)
 
-![image show terrafor plan](image/terraform-plan11.png)
+![image show terraform plan](image/terraform-plan11.png)
 
 After the plan, the next was to apply.
 
@@ -102,7 +102,7 @@ After the plan, the next was to apply.
 
 ![The image shows terraform apply ](image/terraform-apply-final6.png)
 
-Ater the apply, I got two error, the first, I have to register certain core infrastructure service (like Kubernetes/Container Service) before my subscription is allowed to create them. here is the command I run to create them: `az provider register --namespace Microsoft.ContainerService`
+After the apply, I got two error, the first, I have to register certain core infrastructure service (like Kubernetes/Container Service) before my subscription is allowed to create them. here is the command I run to create them: `az provider register --namespace Microsoft.ContainerService`
 
 After this, the error cleared but remaining the `Key Vault timeout error`
 
@@ -110,11 +110,11 @@ I keep getting the error on `azurerm_key_vault.kv` back to back, the reason is t
 
 ![The Image here shows the error from the keyvault during terraform apply](image/keyvault-error.png)
 
-These are the things I needed to do temporaly, I have to comment keyvault.tf file block and Rbac.tf role assignment in keyvault including the `output keyvault resources`. Thereafter, I have to run terraform init -upgrade and `terraform apply`. 
+These are the things I needed to do temporally, I have to comment keyvault.tf file block and Rbac.tf role assignment in keyvault including the `output keyvault resources`. Thereafter, I have to run terraform init -upgrade and `terraform apply`. 
 
 However, after the process above, I still get some errors again.
 
-![The Image shows keyvalt error again](image/keyvault-error1.png)
+![The Image shows keyvault error again](image/keyvault-error1.png)
 
 At this point I felt, I have resolved the issues.
 
